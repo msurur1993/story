@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Muaz Surur: from Ethiopia to UChicago, vibe-coding tools other students used, and building a self-driving GTM and ops company at Risely (YC S25).">
+<meta property="og:title" content="Muaz Surur: my story so far">
+<meta property="og:description" content="From Ethiopia to UChicago, vibe-coding, and building a self-driving company at Risely (YC S25).">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://msurur1993.github.io/story/">
+<meta property="og:image" content="https://msurur1993.github.io/story/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root { color-scheme: light; padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px); }
+body { margin: 0; font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+</style>
+<title>My Book of Everything</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one big canvas holding every real moment, grouped into three areas. A camera flies
+   between them (zooming out and back in, like a map). Chapters, clicks and Next all move the camera.
+   Deliberately one look: light paper canvas, black ink, real photos in full colour. */
+:root {
+  --canvas: #ECECEA;
+  --dot: #CBCBC8;
+  --paper: #FFFFFF;
+  --ink: #111111;
+  --soft: #6B6B6B;
+  --sans: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", Menlo, monospace;
+  color-scheme: light;
+}
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; overflow: hidden; }
+body { background: var(--canvas); color: var(--ink); font-family: var(--sans); }
+button { font: 600 14px/1 var(--sans); color: var(--ink); background: var(--paper); border: 1.5px solid var(--ink); border-radius: 999px;
+  padding: 10px 16px; cursor: pointer; transition: background .15s ease, color .15s ease, transform .15s ease; }
+button:hover { background: var(--ink); color: var(--paper); }
+button:active { transform: translateY(1px); }
+button:focus-visible, .item:focus-visible { outline: 3px solid #4A7BD8; outline-offset: 4px; }
+button:disabled { opacity: .35; cursor: default; background: var(--paper); color: var(--ink); }
+.primary { background: var(--ink); color: var(--paper); }
+.primary:hover { background: var(--paper); color: var(--ink); }
+
+/* ---------- the canvas ---------- */
+#viewport { position: fixed; inset: 0; overflow: hidden; overflow: clip; cursor: grab; touch-action: none; }
+#viewport.dragging { cursor: grabbing; }
+#world { position: absolute; left: 0; top: 0; width: 4400px; height: 2100px; transform-origin: 0 0;
+  background-image: radial-gradient(var(--dot) 2.2px, transparent 2.2px); background-size: 44px 44px; }
+#world.flying { will-change: transform; }
+#path { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.region { position: absolute; margin: 0; pointer-events: none; }
+.region h2 { margin: 0; font: 800 104px/1 var(--sans); letter-spacing: -.03em; }
+.region p { margin: 14px 0 0; font: 500 30px/1 var(--mono); color: var(--soft); }
+.item { position: absolute; box-sizing: border-box; padding: 10px; background: var(--paper); border: 2px solid var(--ink); border-radius: 16px;
+  box-shadow: 0 18px 40px rgba(0,0,0,.12); cursor: pointer; transition: opacity .5s ease, box-shadow .4s ease; }
+.item img, .item svg { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 6px; pointer-events: none; }
+.item .stack { display: flex; flex-direction: column; gap: 20px; height: 100%; }
+.item .stack img { height: auto; }
+body.focus .item:not(.on) { opacity: .28; }
+.item.on { box-shadow: 0 30px 70px rgba(0,0,0,.22); }
+.sticker { position: absolute; top: -30px; left: -26px; z-index: 2; transform: rotate(-7deg); background: #F2D74E; border: 2px solid var(--ink);
+  border-radius: 8px; padding: 8px 14px; font: 800 30px/1 var(--sans); }
+.ending { position: absolute; pointer-events: none; }
+.ending b { display: block; font: 800 150px/1 var(--sans); letter-spacing: -.03em; }
+.ending span { display: block; margin-top: 18px; font: 500 32px/1.3 var(--mono); color: var(--soft); }
+
+/* ---------- GTM layers and ops (objects on the canvas) ---------- */
+.layer { padding: 26px 30px; background: var(--paper); display: flex; flex-direction: column; gap: 14px; overflow: hidden; }
+.layer .lk { font: 500 18px/1 var(--mono); color: var(--soft); letter-spacing: .06em; }
+.layer .ln { font: 800 46px/1 var(--sans); letter-spacing: -.02em; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chips span { font: 600 19px/1 var(--sans); padding: 10px 14px; border: 1.5px solid var(--ink); border-radius: 10px; background: #F5F5F3; }
+.rows { display: grid; gap: 12px; margin-top: 2px; }
+.rows div { display: grid; grid-template-columns: 40px 1fr 220px; gap: 14px; align-items: center; font: 500 17px/1.2 var(--sans); }
+.rows .s { font: 500 18px/1 var(--mono); text-align: right; }
+.rows .b { height: 12px; border-radius: 6px; background: var(--ink); }
+.rows .noise { opacity: .3; }
+.acts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.act { border: 1.5px solid var(--ink); border-radius: 12px; padding: 14px 16px; }
+.act b { display: block; font: 700 20px/1.15 var(--sans); }
+.act i { display: block; height: 8px; border-radius: 4px; background: #DCDCDA; margin-top: 10px; }
+.act i.hi { background: var(--ink); }
+.act em { display: block; margin-top: 12px; font: 500 14px/1.2 var(--mono); color: var(--soft); font-style: normal; }
+.plays { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.plays span { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 84px; padding: 10px; box-sizing: border-box;
+  border: 1.5px solid var(--ink); border-radius: 10px; font: 600 19px/1.15 var(--sans); background: #F5F5F3; }
+.down { position: absolute; width: 60px; text-align: center; font: 800 40px/1 var(--sans); pointer-events: none; }
+.ops { padding: 28px 32px; display: flex; flex-direction: column; justify-content: center; gap: 18px; background: var(--paper); }
+.ops .grid { display: grid; grid-template-columns: 250px repeat(4, 1fr); gap: 12px; align-items: stretch; }
+.ops .h { font: 500 17px/1.2 var(--mono); color: var(--soft); text-align: center; align-self: end; }
+.ops .who { font: 700 22px/1.15 var(--sans); align-self: center; }
+.ops .who small { display: block; font: 500 15px/1.3 var(--mono); color: var(--soft); margin-top: 4px; }
+.ops .cell { border: 1.5px solid var(--ink); border-radius: 10px; padding: 16px 10px; text-align: center; font: 600 19px/1.15 var(--sans); }
+.ops .cell.auto { background: var(--ink); color: var(--paper); }
+
+/* ---------- interface over the canvas ---------- */
+.top { position: fixed; z-index: 10; top: calc(14px + env(safe-area-inset-top, 0px)); left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; align-items: center; gap: 14px; pointer-events: none; }
+.top > * { pointer-events: auto; }
+.me { display: flex; flex-direction: column; gap: 2px; margin-right: 8px; }
+.me b { font: 800 24px/1 var(--sans); letter-spacing: -.01em; }
+.me span { font: 500 12px/1.2 var(--mono); color: var(--soft); }
+.chapters { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 4px; }
+.chapters button { white-space: nowrap; }
+.chapters button.on { background: var(--ink); color: var(--paper); }
+.panel { position: fixed; z-index: 10; left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  width: min(820px, calc(100% - 32px)); box-sizing: border-box; background: var(--paper); border: 2px solid var(--ink); border-radius: 18px;
+  padding: 18px 20px; display: grid; grid-template-columns: 1fr auto; gap: 8px 18px; align-items: center; box-shadow: 0 18px 50px rgba(0,0,0,.15); }
+.panel .where { grid-column: 1 / -1; font: 500 12px/1 var(--mono); color: var(--soft); letter-spacing: .06em; text-transform: uppercase; }
+.panel .cap { margin: 0; font: 600 clamp(19px, 2.1vw, 26px)/1.25 var(--sans); text-wrap: pretty; }
+.panel .nav { display: flex; align-items: center; gap: 8px; }
+.panel .count { font: 500 13px/1 var(--mono); color: var(--soft); min-width: 52px; text-align: center; font-variant-numeric: tabular-nums; }
+.hint { position: fixed; z-index: 9; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(150px + env(safe-area-inset-bottom, 0px)); font: 500 12px/1.4 var(--mono); color: var(--soft); text-align: right; pointer-events: none; }
+@media (max-width: 760px) {
+  .top { flex-direction: column; align-items: stretch; gap: 8px; }
+  .chapters { margin: 0 -4px; }
+  .panel { grid-template-columns: 1fr; padding: 14px 16px; }
+  .panel .nav { justify-content: space-between; }
+  .hint { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { button, .item { transition: none; } }
+</style>
+
+<div id="viewport" aria-label="A canvas of Muaz's story. Drag to look around, scroll to zoom.">
+  <div id="world">
+    <svg id="path" width="4400" height="2100" aria-hidden="true"></svg>
+
+    <div class="region" style="left:120px;top:110px"><h2>Ethiopia to UChicago</h2><p>2021 to 2026</p></div>
+    <div class="region" style="left:1760px;top:110px"><h2>Vibe-coding</h2><p>2026</p></div>
+    <div class="region" style="left:3000px;top:110px"><h2>Risely</h2><p>now</p></div>
+
+    <button class="item" data-scene="flag" style="left:140px;top:360px;width:620px;height:320px" aria-label="The flag of Ethiopia">
+      <svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid meet"><rect width="1200" height="200" fill="#078930"/><rect y="200" width="1200" height="200" fill="#FCDD09"/><rect y="400" width="1200" height="200" fill="#DA121A"/><circle cx="600" cy="300" r="176" fill="#0F47AF"/><g fill="none" stroke="#FCDD09" stroke-width="16" stroke-linejoin="round"><path d="M600 150 L688 421 L457 254 L743 254 L512 421 Z"/><path d="M600 300 L688 179 M600 300 L743 347 M600 300 L600 450 M600 300 L457 347 M600 300 L512 179"/></g></svg>
+    </button>
+    <button class="item" data-scene="ala" style="left:830px;top:320px;width:698px;height:472px" aria-label="African Leadership Academy campus">
+      <img src="img/ala-campus.webp" alt="African Leadership Academy campus at dusk" width="678" height="452">
+    </button>
+    <button class="item" data-scene="boe" style="left:160px;top:770px;width:502px;height:746px" aria-label="The Book of Everything">
+      <img src="img/post-book-of-everything.webp" alt="Enlight Education post: a hand holding the Book of Everything, a blue book-shaped device with a solar panel" width="964" height="1452">
+    </button>
+    <button class="item" data-scene="proof" style="left:800px;top:880px;width:660px;height:430px" aria-label="MIT Solve and Polsky Center listings for Enlight">
+      <div class="stack"><img src="img/proof-mit-solve.jpg" alt="MIT Solve: Book of Everything by Enlight, 2024 Global Learning Challenge" width="1280" height="560"><img src="img/proof-polsky.jpg" alt="Polsky Center: Enlight Education in the 2024 Launch Accelerator" width="1280" height="208"></div>
+    </button>
+    <button class="item" data-scene="grad" style="left:880px;top:1400px;width:531px;height:550px" aria-label="UChicago graduation">
+      <img src="img/post-graduation.webp" alt="LinkedIn post: Muaz's University of Chicago graduation" width="1022" height="1060">
+    </button>
+
+    <button class="item" data-scene="adddrop" style="left:1760px;top:330px;width:545px;height:408px" aria-label="Add/Drop class tracker post">
+      <img src="img/post-add-drop.png" alt="LinkedIn post about Add/Drop: a seat-available alert and the watchlist" width="1050" height="776">
+    </button>
+    <button class="item" data-scene="crash" style="left:2380px;top:470px;width:554px;height:311px" aria-label="The post about the data loss">
+      <span class="sticker">Fun fact</span>
+      <img src="img/post-data-loss.png" alt="LinkedIn post: 64 people liked my vibe-coded add/drop class tracker. Then it erased all their data." width="1068" height="582">
+    </button>
+    <button class="item" data-scene="tracker" style="left:1760px;top:880px;width:537px;height:491px" aria-label="Participation Tracker post">
+      <img src="img/post-participation-tracker.webp" alt="LinkedIn post: the Participation Tracker's class, dashboard and settings screens" width="1034" height="942">
+    </button>
+    <button class="item" data-scene="tv" style="left:2380px;top:900px;width:530px;height:667px" aria-label="TV interview after the Canvas breach">
+      <img src="img/post-canvas-tv.webp" alt="LinkedIn post: Muaz interviewed by a TV crew on campus about the Canvas breach" width="1020" height="1294">
+    </button>
+
+    <button class="item" data-scene="risely" style="left:3000px;top:330px;width:534px;height:709px" aria-label="Joining Risely post">
+      <img src="img/post-joining-risely.png" alt="LinkedIn post: I am joining Risely AI (YC S25) founding team" width="1028" height="1378">
+    </button>
+    <button class="item layer" data-scene="data" style="left:3620px;top:330px;width:660px;height:320px" aria-label="GTM layer 1: data">
+      <span class="lk">GTM · LAYER 1</span><span class="ln">Data</span>
+      <span class="chips"><span>University publications</span><span>News articles</span><span>Meeting notes</span><span>Strategic docs</span><span>Communities</span><span>Newsletters</span></span>
+    </button>
+    <div class="down" style="left:3920px;top:652px">↓</div>
+    <button class="item layer" data-scene="rank" style="left:3620px;top:700px;width:660px;height:320px" aria-label="GTM layer 2: ranking">
+      <span class="lk">GTM · LAYER 2</span><span class="ln">Ranking</span>
+      <span class="rows">
+        <div><span class="s">94</span><span class="b" style="width:94%"></span><span>a priority we solve</span></div>
+        <div><span class="s">87</span><span class="b" style="width:87%"></span><span>a problem communities repeat</span></div>
+        <div><span class="s">79</span><span class="b" style="width:79%"></span><span>a change in the news</span></div>
+        <div class="noise"><span class="s">22</span><span class="b" style="width:22%"></span><span>noise</span></div>
+      </span>
+    </button>
+    <div class="down" style="left:3920px;top:1022px">↓</div>
+    <button class="item layer" data-scene="act" style="left:3620px;top:1070px;width:660px;height:330px" aria-label="GTM layer 3: action, eight plays">
+      <span class="lk">GTM · LAYER 3</span><span class="ln">Action: 8 plays</span>
+      <span class="plays">
+        <span>Prospect outreach</span><span>LinkedIn posts</span><span>Blog and research</span><span>Website and tools</span>
+        <span>RFPs</span><span>Existing accounts</span><span>Events and partners</span><span>Product intel</span>
+      </span>
+    </button>
+    <button class="item ops" data-scene="ops" style="left:3000px;top:1500px;width:1280px;height:340px" aria-label="Ops: from our biggest customer to Command Center">
+      <span class="lk" style="font:500 18px/1 var(--mono);color:var(--soft);letter-spacing:.06em">OPS</span>
+      <span style="font:800 46px/1 var(--sans);letter-spacing:-.02em">From our biggest customer to Command Center</span>
+      <span class="grid">
+        <span></span><span class="h">Deal desk</span><span class="h">Onboarding</span><span class="h">Training</span><span class="h">Metrics</span>
+        <span class="who">Biggest customer<small>done by hand</small></span><span class="cell">by hand</span><span class="cell">by hand</span><span class="cell">by hand</span><span class="cell">by hand</span>
+        <span class="who">Every next customer<small>in progress</small></span><span class="cell auto">Command Center</span><span class="cell auto">Command Center</span><span class="cell auto">Command Center</span><span class="cell auto">Command Center</span>
+      </span>
+    </button>
+
+    <div class="ending" style="left:1760px;top:1700px"><b>To be continued.</b><span>Muaz Surur · Founding team, Risely (YC S25) · UChicago</span></div>
+  </div>
+</div>
+
+<header class="top">
+  <div class="me"><b>Muaz Surur</b><span>my story so far</span></div>
+  <nav class="chapters" id="chapters" aria-label="Chapters">
+    <button type="button" data-ch="all" class="on">Everything</button>
+    <button type="button" data-ch="0">Ethiopia to UChicago</button>
+    <button type="button" data-ch="1">Vibe-coding</button>
+    <button type="button" data-ch="2">Risely</button>
+  </nav>
+</header>
+
+<section class="panel" aria-live="polite">
+  <span class="where" id="where">The whole story</span>
+  <p class="cap" id="cap">My story so far, on one canvas. Pick a chapter, click anything, or start from the beginning.</p>
+  <div class="nav">
+    <button type="button" id="prev" aria-label="Previous moment">←</button>
+    <span class="count" id="count"></span>
+    <button type="button" class="primary" id="next">Start the story →</button>
+  </div>
+</section>
+<div class="hint">drag to look around · scroll to zoom</div>
+
+<script>
+(function () {
+  var CHAPTERS = [
+    { name: "Ethiopia to UChicago", intro: "Ethiopia, African Leadership Academy, Enlight and UChicago." },
+    { name: "Vibe-coding", intro: "The tools I vibe-coded, and what broke along the way." },
+    { name: "Risely", intro: "Risely: building a self-driving company for GTM and ops." }
+  ];
+  var SCENES = [
+    { id: "flag", ch: 0, cap: "I'm from Ethiopia." },
+    { id: "ala", ch: 0, cap: "I left home for African Leadership Academy, Africa's top school for young entrepreneurs." },
+    { id: "boe", ch: 0, cap: "There I started Enlight. We built the Book of Everything, a solar-powered library that makes its own Wi-Fi." },
+    { id: "proof", ch: 0, cap: "It took us to MIT Solve and UChicago's Polsky accelerator, and reached 12,000+ learners in West Africa." },
+    { id: "grad", ch: 0, cap: "I went to UChicago and graduated with a triple major in CS, Econ and Psychology." },
+    { id: "adddrop", ch: 1, cap: "I vibe-coded a class tracker that checks for open seats every 50 seconds. Many undergrads used it." },
+    { id: "crash", ch: 1, cap: "Then it crashed and deleted all the classes they were tracking 🙂" },
+    { id: "tracker", ch: 1, cap: "While TAing, I built a participation tracker. It ended up used by TAs in the business school." },
+    { id: "tv", ch: 1, cap: "After the Canvas breach, I went on TV and advocated for letting students build and innovate." },
+    { id: "risely", ch: 2, cap: "I left consulting to join Risely's founding team (YC S25)." },
+    { id: "data", ch: 2, cap: "Now I'm building a self-driving company. GTM starts with a data layer: publications, news, meeting notes, strategic docs, communities." },
+    { id: "rank", ch: 2, cap: "A ranking layer scores every signal, so the noise drops out." },
+    { id: "act", ch: 2, cap: "Then it acts. Each signal goes to one of 8 plays: prospect outreach, LinkedIn posts, blog and research, the website, RFPs, existing accounts, events and partnerships, or intel for our Product team." },
+    { id: "ops", ch: 2, cap: "For ops, I ran the deal desk, onboarding and training by hand for our biggest customer. Now I'm turning it into Command Center." }
+  ];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var viewport = $("viewport"), world = $("world");
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var WORLD = { w: 4400, h: 2100 };
+  var cam = { cx: WORLD.w / 2, cy: WORLD.h / 2, w: WORLD.w };
+  var idx = -1;          // -1: overview, SCENES.length: the end
+  var raf = 0;
+
+  SCENES.forEach(function (s) { s.el = world.querySelector('[data-scene="' + s.id + '"]'); });
+
+  function rectOf(el) { return { x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight }; }
+  function union(rs) {
+    var x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    rs.forEach(function (r) { x0 = Math.min(x0, r.x); y0 = Math.min(y0, r.y); x1 = Math.max(x1, r.x + r.w); y1 = Math.max(y1, r.y + r.h); });
+    return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+  }
+
+  // the room the canvas really has, between the top bar and the caption panel
+  function safeBox() {
+    var vw = innerWidth, vh = innerHeight;
+    var top = document.querySelector(".top").getBoundingClientRect().bottom + 16;
+    var bottom = document.querySelector(".panel").getBoundingClientRect().top - 16;
+    return { vw: vw, vh: vh, left: 24, right: vw - 24, top: top, bottom: Math.max(top + 120, bottom) };
+  }
+  function frameFor(r, pad) {
+    var b = safeBox(), aw = b.right - b.left, ah = b.bottom - b.top;
+    var k = Math.min(aw / r.w, ah / r.h) * (pad || 0.92);
+    var sx = (b.left + b.right) / 2, sy = (b.top + b.bottom) / 2;
+    var cx = r.x + r.w / 2 - (sx - b.vw / 2) / k;
+    var cy = r.y + r.h / 2 - (sy - b.vh / 2) / k;
+    return { cx: cx, cy: cy, w: b.vw / k };
+  }
+  function apply() {
+    var k = innerWidth / cam.w;
+    var tx = innerWidth / 2 - cam.cx * k, ty = innerHeight / 2 - cam.cy * k;
+    world.style.transform = "translate(" + tx.toFixed(2) + "px," + ty.toFixed(2) + "px) scale(" + k.toFixed(5) + ")";
+  }
+
+  // smooth zoom-and-pan (van Wijk & Nuij), the motion maps use: pull back, travel, settle in
+  function interpolateZoom(p0, p1) {
+    var rho = Math.SQRT2, ux0 = p0[0], uy0 = p0[1], w0 = p0[2], ux1 = p1[0], uy1 = p1[1], w1 = p1[2];
+    var dx = ux1 - ux0, dy = uy1 - uy0, d2 = dx * dx + dy * dy, S, f;
+    if (d2 < 1e-12) {
+      S = Math.log(w1 / w0) / rho;
+      f = function (t) { return [ux0 + t * dx, uy0 + t * dy, w0 * Math.exp(rho * t * S)]; };
+    } else {
+      var d1 = Math.sqrt(d2);
+      var b0 = (w1 * w1 - w0 * w0 + 4 * d2) / (2 * w0 * 2 * d1);
+      var b1 = (w1 * w1 - w0 * w0 - 4 * d2) / (2 * w1 * 2 * d1);
+      var r0 = Math.log(Math.sqrt(b0 * b0 + 1) - b0), r1 = Math.log(Math.sqrt(b1 * b1 + 1) - b1);
+      S = (r1 - r0) / rho;
+      f = function (t) {
+        var s = t * S, c0 = Math.cosh(r0);
+        var u = w0 / (2 * d1) * (c0 * Math.tanh(rho * s + r0) - Math.sinh(r0));
+        return [ux0 + u * dx, uy0 + u * dy, w0 * c0 / Math.cosh(rho * s + r0)];
+      };
+    }
+    f.duration = Math.abs(S) * 1000;
+    return f;
+  }
+  function flyTo(target) {
+    cancelAnimationFrame(raf);
+    if (reduce) { cam.cx = target.cx; cam.cy = target.cy; cam.w = target.w; apply(); return; }
+    var f = interpolateZoom([cam.cx, cam.cy, cam.w], [target.cx, target.cy, target.w]);
+    var dur = Math.max(650, Math.min(2100, f.duration * 0.85)), t0 = performance.now();
+    world.classList.add("flying");
+    (function step(now) {
+      var t = Math.min(1, (now - t0) / dur);
+      var e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      var p = f(e); cam.cx = p[0]; cam.cy = p[1]; cam.w = p[2]; apply();
+      if (t < 1) raf = requestAnimationFrame(step); else world.classList.remove("flying");
+    })(t0);
+  }
+
+  // dotted path through the story, in order (Catmull-Rom through each moment's centre)
+  function drawPath() {
+    var pts = SCENES.map(function (s) { var r = rectOf(s.el); return [r.x + r.w / 2, r.y + r.h / 2]; });
+    var d = "M" + pts[0][0] + " " + pts[0][1];
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+      d += " C" + (p1[0] + (p2[0] - p0[0]) / 6) + " " + (p1[1] + (p2[1] - p0[1]) / 6) + ", " +
+        (p2[0] - (p3[0] - p1[0]) / 6) + " " + (p2[1] - (p3[1] - p1[1]) / 6) + ", " + p2[0] + " " + p2[1];
+    }
+    $("path").innerHTML = '<path d="' + d + '" fill="none" stroke="#111" stroke-opacity=".45" stroke-width="5" stroke-dasharray="14 16" stroke-linecap="round"/>';
+  }
+
+  function chapterRect(ch) { return union(SCENES.filter(function (s) { return s.ch === ch; }).map(function (s) { return rectOf(s.el); })); }
+  function setChip(key) {
+    Array.prototype.forEach.call(document.querySelectorAll("#chapters button"), function (b) { b.classList.toggle("on", b.dataset.ch === String(key)); });
+  }
+  function setPanel(where, cap, countText, nextLabel) {
+    $("where").textContent = where; $("cap").textContent = cap; $("count").textContent = countText || "";
+    $("next").textContent = nextLabel;
+    $("prev").disabled = idx < 0;
+  }
+
+  function show(i) {
+    idx = i;
+    SCENES.forEach(function (s, k) { s.el.classList.toggle("on", k === i); });
+    if (i < 0) {
+      document.body.classList.remove("focus"); setChip("all");
+      setPanel("The whole story", "My story so far, on one canvas. Pick a chapter, click anything, or start from the beginning.", "", "Start the story →");
+      flyTo(frameFor({ x: 0, y: 0, w: WORLD.w, h: WORLD.h }, 0.98));
+      return;
+    }
+    if (i >= SCENES.length) {
+      document.body.classList.remove("focus"); setChip("all");
+      setPanel("The end, for now", "To be continued.", "", "Start over ↺");
+      flyTo(frameFor({ x: 0, y: 0, w: WORLD.w, h: WORLD.h }, 0.98));
+      return;
+    }
+    var s = SCENES[i];
+    document.body.classList.add("focus"); setChip(s.ch);
+    setPanel(CHAPTERS[s.ch].name, s.cap, (i + 1) + " / " + SCENES.length, i === SCENES.length - 1 ? "Finish →" : "Next →");
+    flyTo(frameFor(rectOf(s.el)));
+  }
+  function showChapter(ch) {
+    idx = SCENES.findIndex(function (s) { return s.ch === ch; }) - 1;
+    SCENES.forEach(function (s) { s.el.classList.remove("on"); });
+    document.body.classList.remove("focus"); setChip(ch);
+    setPanel(CHAPTERS[ch].name, CHAPTERS[ch].intro, "", "Start this chapter →");
+    $("prev").disabled = false;
+    flyTo(frameFor(chapterRect(ch), 0.94));
+  }
+  function prev() { if (idx === SCENES.length) show(SCENES.length - 1); else if (idx > 0) show(idx - 1); else show(-1); }
+
+  $("next").addEventListener("click", function () { if (idx >= SCENES.length) { show(0); } else { show(idx + 1); } });
+  $("prev").addEventListener("click", prev);
+  Array.prototype.forEach.call(document.querySelectorAll("#chapters button"), function (b) {
+    b.addEventListener("click", function () { if (b.dataset.ch === "all") show(-1); else showChapter(+b.dataset.ch); });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === "ArrowRight" || e.key === "PageDown" || (e.key === " " && e.target === document.body)) { e.preventDefault(); $("next").click(); }
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); prev(); }
+    else if (e.key === "Escape") { show(-1); }
+  });
+
+  // look around freely: drag to pan, wheel or pinch to zoom; a click (not a drag) opens that moment
+  var drag = null, pointers = new Map(), pinch = null;
+  viewport.addEventListener("pointerdown", function (e) {
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size === 2) {
+      var ps = Array.from(pointers.values());
+      pinch = { d: Math.hypot(ps[0].x - ps[1].x, ps[0].y - ps[1].y), w: cam.w };
+      drag = null; return;
+    }
+    drag = { x: e.clientX, y: e.clientY, cx: cam.cx, cy: cam.cy, moved: false, target: e.target.closest(".item") };
+  });
+  viewport.addEventListener("pointermove", function (e) {
+    if (!pointers.has(e.pointerId)) return;
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch && pointers.size === 2) {
+      var ps = Array.from(pointers.values());
+      var d = Math.hypot(ps[0].x - ps[1].x, ps[0].y - ps[1].y);
+      cam.w = Math.max(300, Math.min(9000, pinch.w * pinch.d / d)); apply(); return;
+    }
+    if (!drag) return;
+    var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.moved && Math.hypot(dx, dy) > 6) { drag.moved = true; viewport.classList.add("dragging"); cancelAnimationFrame(raf); viewport.setPointerCapture(e.pointerId); }
+    if (drag.moved) { var k = innerWidth / cam.w; cam.cx = drag.cx - dx / k; cam.cy = drag.cy - dy / k; apply(); }
+  });
+  function endPointer(e) {
+    pointers.delete(e.pointerId);
+    if (pointers.size < 2) pinch = null;
+    if (!drag) return;
+    viewport.classList.remove("dragging");
+    if (!drag.moved && drag.target) {
+      var i = SCENES.findIndex(function (s) { return s.el === drag.target; });
+      if (i >= 0) show(i);
+    }
+    drag = null;
+  }
+  viewport.addEventListener("pointerup", endPointer);
+  viewport.addEventListener("pointercancel", endPointer);
+  viewport.addEventListener("wheel", function (e) {
+    e.preventDefault(); cancelAnimationFrame(raf);
+    var k = innerWidth / cam.w;
+    var wx = cam.cx + (e.clientX - innerWidth / 2) / k, wy = cam.cy + (e.clientY - innerHeight / 2) / k;
+    var nw = Math.max(300, Math.min(9000, cam.w * Math.exp(e.deltaY * 0.0015)));
+    var nk = innerWidth / nw;
+    cam.cx = wx - (e.clientX - innerWidth / 2) / nk; cam.cy = wy - (e.clientY - innerHeight / 2) / nk; cam.w = nw; apply();
+  }, { passive: false });
+  // keyboard users: focusing a moment opens it
+  SCENES.forEach(function (s, i) {
+    s.el.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); show(i); } });
+  });
+
+  addEventListener("resize", function () {
+    var target = idx >= 0 && idx < SCENES.length ? frameFor(rectOf(SCENES[idx].el)) : frameFor({ x: 0, y: 0, w: WORLD.w, h: WORLD.h }, 0.98);
+    cam.cx = target.cx; cam.cy = target.cy; cam.w = target.w; apply();
+  });
+
+  drawPath();
+  var start = frameFor({ x: 0, y: 0, w: WORLD.w, h: WORLD.h }, 0.98);
+  cam.cx = start.cx; cam.cy = start.cy; cam.w = start.w; apply();
+  show(-1);
+})();
+</script>
+</html>
